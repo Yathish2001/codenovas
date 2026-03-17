@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Developer Portfolio - Creating Digital Solutions</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .project-card {
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        .project-card:hover {
+            transform: scale(1.05);
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+        .skill-bar {
+            transition: width 1s ease;
+        }
+        
+        /* Mobile Responsive Styles */
+        @media (max-width: 768px) {
+            .container {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+            
+            .hero-gradient {
+                padding: 4rem 1rem;
+            }
+            
+            .text-4xl {
+                font-size: 2.5rem;
+            }
+            
+            .text-3xl {
+                font-size: 2rem;
+            }
+            
+            .text-2xl {
+                font-size: 1.5rem;
+            }
+            
+            .text-xl {
+                font-size: 1.25rem;
+            }
+            
+            .grid-cols-1.md\:grid-cols-2.lg\:grid-cols-3 {
+                grid-template-columns: repeat(1, minmax(0, 1fr));
+            }
+            
+            .grid-cols-1.md\:grid-cols-2 {
+                grid-template-columns: repeat(1, minmax(0, 1fr));
+            }
+            
+            .grid-cols-2.md\:grid-cols-4 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            
+            .p-6 {
+                padding: 1rem;
+            }
+            
+            .p-8 {
+                padding: 1.5rem;
+            }
+            
+            .mb-6 {
+                margin-bottom: 1rem;
+            }
+            
+            .mb-8 {
+                margin-bottom: 1.5rem;
+            }
+            
+            .space-x-8 > * {
+                margin-left: 0;
+                margin-bottom: 0.5rem;
+            }
+            
+            .flex.items-center.justify-between {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 1rem;
+            }
+            
+            .flex.flex-col.sm\:flex-row {
+                flex-direction: column;
+            }
+            
+            .max-w-4xl.mx-auto {
+                padding: 0 1rem;
+            }
+            
+            .max-w-2xl.mx-auto {
+                padding: 0 1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .text-4xl {
+                font-size: 2rem;
+            }
+            
+            .text-3xl {
+                font-size: 1.75rem;
+            }
+            
+            .text-2xl {
+                font-size: 1.25rem;
+            }
+            
+            .grid-cols-2 {
+                grid-template-columns: repeat(1, minmax(0, 1fr));
+            }
+            
+            .px-8 {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+            
+            .py-20 {
+                padding-top: 3rem;
+                padding-bottom: 3rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white shadow-lg z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold text-gradient">
+                    <i class="fas fa-code"></i> Codenovas Technologies
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link text-gray-700 hover:text-purple-600">Home</a>
+                    <a href="#about" class="nav-link text-gray-700 hover:text-purple-600">About</a>
+                    <a href="#projects" class="nav-link text-gray-700 hover:text-purple-600">Projects</a>
+                    <a href="#skills" class="nav-link text-gray-700 hover:text-purple-600">Skills</a>
+                    <a href="#contact" class="nav-link text-gray-700 hover:text-purple-600">Contact</a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden">
+                    <i class="fas fa-bars text-2xl text-purple-600"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-6 py-4 space-y-3">
+                <a href="#home" class="block text-gray-700 hover:text-purple-600">Home</a>
+                <a href="#about" class="block text-gray-700 hover:text-purple-600">About</a>
+                <a href="#projects" class="block text-gray-700 hover:text-purple-600">Projects</a>
+                <a href="#skills" class="block text-gray-700 hover:text-purple-600">Skills</a>
+                <a href="#contact" class="block text-gray-700 hover:text-purple-600">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center hero-gradient pt-16">
+        <div class="container mx-auto px-6 text-center text-white">
+            <div class="max-w-4xl mx-auto">
+                <div class="floating mb-8">
+                    <i class="fas fa-laptop-code text-6xl md:text-8xl"></i>
+                </div>
+                <h1 class="text-4xl md:text-6xl font-bold mb-6">
+                    Hello, I'm a <span class="text-yellow-300">Web Developer</span>
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 text-gray-100">
+                    Creating innovative digital solutions that make a difference
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+                    <a href="#projects" class="bg-white text-purple-600 px-8 py-3 rounded-lg hover:bg-gray-100 transition transform hover:scale-105 font-semibold">
+                        View My Work
+                    </a>
+                    <a href="#contact" class="border-2 border-white text-white px-8 py-3 rounded-lg hover:bg-white hover:text-purple-600 transition transform hover:scale-105 font-semibold">
+                        Get In Touch
+                    </a>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-2xl mx-auto">
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-yellow-300">5+</div>
+                        <div class="text-gray-100">Projects</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-yellow-300">100%</div>
+                        <div class="text-gray-100">Satisfaction</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-yellow-300">24/7</div>
+                        <div class="text-gray-100">Support</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-yellow-300">5★</div>
+                        <div class="text-gray-100">Rating</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-gray-800 mb-4">About Me & My Motivation</h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-purple-600 to-blue-600 mx-auto"></div>
+                </div>
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <p class="text-lg text-gray-600 mb-6">
+                            I'm a passionate web developer with a drive to create meaningful digital experiences that solve real-world problems. My journey in development started with a curiosity about how technology can transform ideas into reality.
+                        </p>
+                        <p class="text-lg text-gray-600 mb-6">
+                            <strong>My Motivation:</strong> I believe in the power of technology to make life easier, more efficient, and more enjoyable. Every project I undertake is an opportunity to learn, innovate, and deliver solutions that exceed expectations.
+                        </p>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="px-4 py-2 bg-purple-100 text-purple-600 rounded-full font-semibold">Problem Solver</span>
+                            <span class="px-4 py-2 bg-blue-100 text-blue-600 rounded-full font-semibold">Innovation Driven</span>
+                            <span class="px-4 py-2 bg-green-100 text-green-600 rounded-full font-semibold">Client Focused</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-lg text-center card-hover">
+                            <i class="fas fa-laptop-code text-3xl text-purple-600 mb-3"></i>
+                            <h3 class="font-semibold text-gray-800">Web Development</h3>
+                            <p class="text-gray-600 text-sm mt-2">Modern, responsive websites</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-lg text-center card-hover">
+                            <i class="fas fa-mobile-alt text-3xl text-blue-600 mb-3"></i>
+                            <h3 class="font-semibold text-gray-800">App Development</h3>
+                            <p class="text-gray-600 text-sm mt-2">Cross-platform applications</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-lg text-center card-hover">
+                            <i class="fas fa-robot text-3xl text-green-600 mb-3"></i>
+                            <h3 class="font-semibold text-gray-800">AI Integration</h3>
+                            <p class="text-gray-600 text-sm mt-2">Smart, intelligent solutions</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-orange-50 to-orange-100 p-6 rounded-lg text-center card-hover">
+                            <i class="fas fa-users text-3xl text-orange-600 mb-3"></i>
+                            <h3 class="font-semibold text-gray-800">User Experience</h3>
+                            <p class="text-gray-600 text-sm mt-2">Intuitive, user-friendly design</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Featured Projects</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-purple-600 to-blue-600 mx-auto mb-4"></div>
+                <p class="text-xl text-gray-600">Some of my recent work that I'm proud of</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- AI Chatbot Project -->
+                <div class="project-card bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <div class="h-48 bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center">
+                        <i class="fas fa-robot text-6xl text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-3">AI Chatbot</h3>
+                        <p class="text-gray-600 mb-4">An intelligent conversational AI that provides automated customer support and engages users with natural language processing.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm font-semibold">MERN Stack</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-600 rounded-full text-sm font-semibold">AI/ML</span>
+                            <span class="px-3 py-1 bg-purple-100 text-purple-600 rounded-full text-sm font-semibold">NLP</span>
+                            <span class="px-3 py-1 bg-orange-100 text-orange-600 rounded-full text-sm font-semibold">MongoDB</span>
+                        </div>
+                        <button onclick="showProjectDetails('ai-chatbot')" class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Fitness Tracker Project -->
+                <div class="project-card bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <div class="h-48 bg-gradient-to-br from-green-400 to-green-600 flex items-center justify-center">
+                        <i class="fas fa-heartbeat text-6xl text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-3">Fitness Tracker</h3>
+                        <p class="text-gray-600 mb-4">Comprehensive fitness tracking app with workout plans, progress monitoring, and health analytics to help users achieve their fitness goals.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-green-100 text-green-600 rounded-full text-sm font-semibold">Mobile App</span>
+                            <span class="px-3 py-1 bg-orange-100 text-orange-600 rounded-full text-sm font-semibold">Health</span>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm font-semibold">React Native</span>
+                        </div>
+                        <button onclick="showProjectDetails('fitness-tracker')" class="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700 transition">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Civic Sense Project -->
+                <div class="project-card bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <div class="h-48 bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center">
+                        <i class="fas fa-city text-6xl text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-3">Civic Sense</h3>
+                        <p class="text-gray-600 mb-4">Community engagement platform promoting civic responsibility through reporting issues, organizing events, and connecting with local authorities.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-purple-100 text-purple-600 rounded-full text-sm font-semibold">Community</span>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm font-semibold">Web App</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-600 rounded-full text-sm font-semibold">Social Impact</span>
+                        </div>
+                        <button onclick="showProjectDetails('civic-sense')" class="w-full bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700 transition">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Areca Leaf Plates Order App -->
+                <div class="project-card bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <div class="h-48 bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center">
+                        <i class="fas fa-utensils text-6xl text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-3">Areca Leaf Plates Order</h3>
+                        <p class="text-gray-600 mb-4">E-commerce application for ordering eco-friendly areca leaf plates, bowls, and cups. Features inventory management, order tracking, and secure payment integration.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-orange-100 text-orange-600 rounded-full text-sm font-semibold">E-commerce</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-600 rounded-full text-sm font-semibold">Eco-friendly</span>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm font-semibold">Full-stack</span>
+                            <span class="px-3 py-1 bg-purple-100 text-purple-600 rounded-full text-sm font-semibold">Payment Gateway</span>
+                        </div>
+                        <button onclick="showProjectDetails('areca-leaf')" class="w-full bg-orange-600 text-white py-3 rounded-lg hover:bg-orange-700 transition font-semibold text-lg">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Home Services App -->
+                <div class="project-card bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                    <div class="h-48 bg-gradient-to-br from-indigo-400 to-indigo-600 flex items-center justify-center">
+                        <i class="fas fa-home text-6xl text-white"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-3">Home Services</h3>
+                        <p class="text-gray-600 mb-4">On-demand home services platform connecting users with verified service providers for maintenance, repairs, and household needs.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="px-3 py-1 bg-indigo-100 text-indigo-600 rounded-full text-sm font-semibold">Service Platform</span>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm font-semibold">Mobile First</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-600 rounded-full text-sm font-semibold">Marketplace</span>
+                        </div>
+                        <button onclick="showProjectDetails('home-services')" class="w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 transition">
+                            View Details
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Additional Project Card -->
+                <div class="project-card bg-white rounded-lg shadow-lg overflow-hidden card-hover relative">
+                    <div class="h-48 bg-gradient-to-br from-pink-400 to-pink-600 flex items-center justify-center">
+                        <i class="fas fa-plus text-6xl text-white"></i>
+                    </div>
+                    <div class="overlay">
+                        <div class="text-center text-white p-6">
+                            <i class="fas fa-plus text-4xl mb-3"></i>
+                            <h3 class="text-2xl font-bold mb-2">Your Next Project</h3>
+                            <p class="mb-4">Let's create something amazing</p>
+                            <a href="#contact" class="inline-block bg-white text-pink-600 px-4 py-2 rounded-lg hover:bg-gray-100 transition">
+                                Start Your Project
+                            </a>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-3">Your Next Project</h3>
+                        <p class="text-gray-600 mb-4">Have an idea? Let's bring it to life! I'm always excited to work on new challenges and innovative solutions.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-pink-100 text-pink-600 rounded-full text-sm font-semibold">Custom</span>
+                            <span class="px-3 py-1 bg-purple-100 text-purple-600 rounded-full text-sm font-semibold">Innovation</span>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm font-semibold">Collaboration</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Technical Skills</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-purple-600 to-blue-600 mx-auto mb-4"></div>
+                <p class="text-xl text-gray-600">Technologies I work with</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">Frontend Development</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-gray-700 font-semibold">HTML/CSS/JavaScript</span>
+                                    <span class="text-purple-600 font-semibold">95%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-3">
+                                    <div class="skill-bar bg-gradient-to-r from-purple-600 to-blue-600 h-3 rounded-full" style="width: 95%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-gray-700 font-semibold">React.js</span>
+                                    <span class="text-purple-600 font-semibold">90%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-3">
+                                    <div class="skill-bar bg-gradient-to-r from-purple-600 to-blue-600 h-3 rounded-full" style="width: 90%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-gray-700 font-semibold">Vue.js</span>
+                                    <span class="text-purple-600 font-semibold">85%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-3">
+                                    <div class="skill-bar bg-gradient-to-r from-purple-600 to-blue-600 h-3 rounded-full" style="width: 85%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">Backend Development</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-gray-700 font-semibold">Node.js</span>
+                                    <span class="text-purple-600 font-semibold">88%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-3">
+                                    <div class="skill-bar bg-gradient-to-r from-purple-600 to-blue-600 h-3 rounded-full" style="width: 88%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-gray-700 font-semibold">Python</span>
+                                    <span class="text-purple-600 font-semibold">92%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-3">
+                                    <div class="skill-bar bg-gradient-to-r from-purple-600 to-blue-600 h-3 rounded-full" style="width: 92%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-gray-700 font-semibold">Database Design</span>
+                                    <span class="text-purple-600 font-semibold">87%</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-3">
+                                    <div class="skill-bar bg-gradient-to-r from-purple-600 to-blue-600 h-3 rounded-full" style="width: 87%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-12 text-center">
+                    <h3 class="text-xl font-bold text-gray-800 mb-6">Other Technologies</h3>
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <span class="px-4 py-2 bg-gray-100 text-gray-700 rounded-full font-semibold">Git</span>
+                        <span class="px-4 py-2 bg-gray-100 text-gray-700 rounded-full font-semibold">Docker</span>
+                        <span class="px-4 py-2 bg-gray-100 text-gray-700 rounded-full font-semibold">AWS</span>
+                        <span class="px-4 py-2 bg-gray-100 text-gray-700 rounded-full font-semibold">MongoDB</span>
+                        <span class="px-4 py-2 bg-gray-100 text-gray-700 rounded-full font-semibold">PostgreSQL</span>
+                        <span class="px-4 py-2 bg-gray-100 text-gray-700 rounded-full font-semibold">REST APIs</span>
+                        <span class="px-4 py-2 bg-gray-100 text-gray-700 rounded-full font-semibold">GraphQL</span>
+                        <span class="px-4 py-2 bg-gray-100 text-gray-700 rounded-full font-semibold">Machine Learning</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">What I Offer</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-purple-600 to-blue-600 mx-auto mb-4"></div>
+                <p class="text-xl text-gray-600">Comprehensive development services for your digital needs</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center p-6 bg-white rounded-lg shadow-lg card-hover">
+                    <div class="w-20 h-20 bg-gradient-to-br from-purple-100 to-purple-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-globe text-3xl text-purple-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Web Development</h3>
+                    <p class="text-gray-600">Custom websites, web applications, and e-commerce solutions built with modern technologies.</p>
+                </div>
+                
+                <div class="text-center p-6 bg-white rounded-lg shadow-lg card-hover">
+                    <div class="w-20 h-20 bg-gradient-to-br from-blue-100 to-blue-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-mobile text-3xl text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">App Development</h3>
+                    <p class="text-gray-600">Native and cross-platform mobile applications for iOS and Android with seamless user experiences.</p>
+                </div>
+                
+                <div class="text-center p-6 bg-white rounded-lg shadow-lg card-hover">
+                    <div class="w-20 h-20 bg-gradient-to-br from-green-100 to-green-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-brain text-3xl text-green-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">AI Solutions</h3>
+                    <p class="text-gray-600">Intelligent automation, chatbots, and machine learning solutions to enhance your business.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-gray-800 mb-4">Let's Connect</h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-purple-600 to-blue-600 mx-auto mb-4"></div>
+                    <p class="text-xl text-gray-600">Ready to start your next project? Get in touch with me!</p>
+                </div>
+                
+                <div class="bg-gradient-to-br from-purple-50 to-blue-50 rounded-lg shadow-lg p-8">
+                    <form id="contact-form" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Your Name</label>
+                                <input type="text" id="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="John Doe">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 font-semibold mb-2">Email Address</label>
+                                <input type="email" id="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="john@example.com">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Project Type</label>
+                            <select id="project-type" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                                <option value="">Select a project type</option>
+                                <option value="website">Website Development</option>
+                                <option value="mobile">Mobile App</option>
+                                <option value="ai">AI Solution</option>
+                                <option value="ecommerce">E-commerce</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Project Details</label>
+                            <textarea id="message" rows="5" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500" placeholder="Tell me about your project ideas..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-gradient-to-r from-purple-600 to-blue-600 text-white py-3 rounded-lg hover:opacity-90 transition font-semibold">
+                            Send Message
+                        </button>
+                    </form>
+                    
+                    <div id="success-message" class="hidden mt-6 p-4 bg-green-100 border border-green-400 text-green-700 rounded-lg">
+                        <i class="fas fa-check-circle mr-2"></i>
+                        Thank you for your message! I'll get back to you soon.
+                    </div>
+                </div>
+                
+                <!-- Contact Info -->
+                <div class="grid md:grid-cols-2 gap-6 mt-12 max-w-2xl mx-auto">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-gradient-to-br from-purple-100 to-purple-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-envelope text-2xl text-purple-600"></i>
+                        </div>
+                        <h3 class="font-semibold text-gray-800 mb-2">Email</h3>
+                        <p class="text-gray-600">codenovastecnologies@gmail.com</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-gradient-to-br from-green-100 to-green-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-map-marker-alt text-2xl text-green-600"></i>
+                        </div>
+                        <h3 class="font-semibold text-gray-800 mb-2">Location</h3>
+                        <p class="text-gray-600">Available Worldwide</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-6">
+            <div class="text-center">
+                <div class="flex justify-center space-x-6 mb-4">
+                    <a href="#" class="hover:text-purple-400 transition"><i class="fab fa-github text-2xl"></i></a>
+                    <a href="#" class="hover:text-purple-400 transition"><i class="fab fa-linkedin text-2xl"></i></a>
+                    <a href="#" class="hover:text-purple-400 transition"><i class="fab fa-twitter text-2xl"></i></a>
+                    <a href="#" class="hover:text-purple-400 transition"><i class="fab fa-instagram text-2xl"></i></a>
+                </div>
+                <p class="text-gray-400">© 2026 Codenovas Technologies. All rights reserved. | Built with passion and code by Yathish Kumar B</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Project Details Modal -->
+    <div id="projectModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto animate__animated animate__fadeInDown">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 id="modalTitle" class="text-3xl font-bold text-gray-800"></h2>
+                    <button onclick="closeProjectModal()" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times text-2xl"></i>
+                    </button>
+                </div>
+                <div id="modalContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Project details data
+        const projectDetails = {
+            'ai-chatbot': {
+                title: 'AI Chatbot - Intelligent Conversational Application',
+                content: `
+                    <div class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-3">Application Overview</h3>
+                                <p class="text-gray-600">An advanced AI-powered chatbot application built with MERN stack that provides intelligent customer support and engages users in natural conversations using state-of-the-art NLP technology.</p>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-3">Key Features</h3>
+                                <ul class="list-disc text-gray-600 space-y-2">
+                                    <li>Natural Language Processing with intent recognition</li>
+                                    <li>Multi-language support (English, Hindi, Kannada)</li>
+                                    <li>Real-time responses with MongoDB caching</li>
+                                    <li>Context-aware conversations</li>
+                                    <li>Admin dashboard for conversation analytics</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-3">Technical Implementation</h3>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <h4 class="font-semibold text-gray-700 mb-2">Frontend</h4>
+                                    <p class="text-gray-600">React.js with Material-UI, WebSocket for real-time chat</p>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <h4 class="font-semibold text-gray-700 mb-2">Backend</h4>
+                                    <p class="text-gray-600">Node.js, Express, MongoDB with Mongoose ODM</p>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <h4 class="font-semibold text-gray-700 mb-2">AI/ML</h4>
+                                    <p class="text-gray-600">Python Flask API with TensorFlow for NLP processing</p>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <h4 class="font-semibold text-gray-700 mb-2">Deployment</h4>
+                                    <p class="text-gray-600">AWS EC2 with Docker containers, MongoDB Atlas</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'fitness-tracker': {
+                title: 'Fitness Tracker - Complete Health Application',
+                content: `
+                    <div class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-3">Application Overview</h3>
+                                <p class="text-gray-600">A comprehensive fitness tracking mobile application built with React Native that helps users monitor their workouts, track nutrition, and achieve their health goals with personalized plans.</p>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-3">Key Features</h3>
+                                <ul class="list-disc text-gray-600 space-y-2">
+                                    <li>Workout logging with exercise library (500+ exercises)</li>
+                                    <li>Nutrition tracking with calorie counter</li>
+                                    <li>Progress charts and analytics</li>
+                                    <li>Personalized workout and meal plans</li>
+                                    <li>Social features for community motivation</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-3">Technical Implementation</h3>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <h4 class="font-semibold text-gray-700 mb-2">Mobile App</h4>
+                                    <p class="text-gray-600">React Native with Redux, AsyncStorage for offline data</p>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <h4 class="font-semibold text-gray-700 mb-2">Backend</h4>
+                                    <p class="text-gray-600">Node.js REST API with JWT authentication</p>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <h4 class="font-semibold text-gray-700 mb-2">Database</h4>
+                                    <p class="text-gray-600">PostgreSQL with Redis for session management</p>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <h4 class="font-semibold text-gray-700 mb-2">Analytics</h4>
+                                    <p class="text-gray-600">Chart.js integration for progress visualization</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'civic-sense': {
+                title: 'Civic Sense - Community Engagement Application',
+                content: `
+                    <div class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-3">Application Overview</h3>
+                                <p class="text-gray-600">A community-driven web application that enables citizens to report civic issues, organize local events, and collaborate with local authorities to improve their neighborhoods.</p>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-3">Key Features</h3>
+                                <ul class="list-disc text-gray-600 space-y-2">
+                                    <li>Issue reporting with photo uploads and GPS tagging</li>
+                                    <li>Event organization and volunteer management</li>
+                                    <li>Real-time status tracking of reported issues</li>
+                                    <li>Direct communication with municipal authorities</li>
+                                    <li>Community forums and discussion boards</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-3">Technical Implementation</h3>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <h4 class="font-semibold text-gray-700 mb-2">Frontend</h4>
+                                    <p class="text-gray-600">Vue.js with Vuex, Google Maps API integration</p>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <h4 class="font-semibold text-gray-700 mb-2">Backend</h4>
+                                    <p class="text-gray-600">Django REST Framework with PostgreSQL</p>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <h4 class="font-semibold text-gray-700 mb-2">Real-time Features</h4>
+                                    <p class="text-gray-600">WebSockets for live updates and notifications</p>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <h4 class="font-semibold text-gray-700 mb-2">File Storage</h4>
+                                    <p class="text-gray-600">AWS S3 for image uploads and CDN delivery</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'areca-leaf': {
+                title: 'Areca Leaf Plates Order - Eco-Friendly E-Commerce Application',
+                content: `
+                    <div class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-3">Application Overview</h3>
+                                <p class="text-gray-600">A comprehensive e-commerce application for ordering eco-friendly areca leaf plates, bowls, cups, and cutlery. Features complete order management and secure payment processing.</p>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-3">Key Features</h3>
+                                <ul class="list-disc text-gray-600 space-y-2">
+                                    <li>Product catalog with 100+ areca leaf products</li>
+                                    <li>Advanced search and filtering options</li>
+                                    <li>Shopping cart with wishlist functionality</li>
+                                    <li>Secure payment gateway integration (Razorpay)</li>
+                                    <li>Real-time order tracking and notifications</li>
+                                    <li>Admin dashboard for inventory management</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-3">Technical Implementation</h3>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <h4 class="font-semibold text-gray-700 mb-2">Frontend</h4>
+                                    <p class="text-gray-600">React.js with Redux, responsive design with Tailwind CSS</p>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <h4 class="font-semibold text-gray-700 mb-2">Backend</h4>
+                                    <p class="text-gray-600">Node.js with Express, RESTful API architecture</p>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <h4 class="font-semibold text-gray-700 mb-2">Database</h4>
+                                    <p class="text-gray-600">MongoDB with Mongoose, Redis for caching</p>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <h4 class="font-semibold text-gray-700 mb-2">Payments</h4>
+                                    <p class="text-gray-600">Razorpay integration with SSL security</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-3">Product Gallery</h3>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                <div class="text-center">
+                                    <img src="https://via.placeholder.com/150x150/FFA500/FFFFFF?text=Plate" alt="Areca Leaf Plate" class="w-full h-32 object-cover rounded-lg mb-2">
+                                    <p class="text-sm text-gray-600">Areca Leaf Plates</p>
+                                </div>
+                                <div class="text-center">
+                                    <img src="https://via.placeholder.com/150x150/FFA500/FFFFFF?text=Bowl" alt="Areca Leaf Bowl" class="w-full h-32 object-cover rounded-lg mb-2">
+                                    <p class="text-sm text-gray-600">Areca Leaf Bowls</p>
+                                </div>
+                                <div class="text-center">
+                                    <img src="https://via.placeholder.com/150x150/FFA500/FFFFFF?text=Cup" alt="Areca Leaf Cup" class="w-full h-32 object-cover rounded-lg mb-2">
+                                    <p class="text-sm text-gray-600">Areca Leaf Cups</p>
+                                </div>
+                                <div class="text-center">
+                                    <img src="https://via.placeholder.com/150x150/FFA500/FFFFFF?text=Set" alt="Areca Leaf Set" class="w-full h-32 object-cover rounded-lg mb-2">
+                                    <p class="text-sm text-gray-600">Dinner Sets</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            'home-services': {
+                title: 'Home Services - On-Demand Service Application',
+                content: `
+                    <div class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-3">Application Overview</h3>
+                                <p class="text-gray-600">A mobile-first application connecting users with verified home service providers including plumbers, electricians, cleaners, and more. Features real-time booking and secure payments.</p>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800 mb-3">Key Features</h3>
+                                <ul class="list-disc text-gray-600 space-y-2">
+                                    <li>Service provider verification and rating system</li>
+                                    <li>Real-time booking with calendar integration</li>
+                                    <li>In-app messaging and video calls</li>
+                                    <li>Secure payment processing with escrow</li>
+                                    <li>GPS-based service provider discovery</li>
+                                    <li>Emergency service requests</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-800 mb-3">Technical Implementation</h3>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <h4 class="font-semibold text-gray-700 mb-2">Mobile App</h4>
+                                    <p class="text-gray-600">React Native with real-time geolocation tracking</p>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <h4 class="font-semibold text-gray-700 mb-2">Backend</h4>
+                                    <p class="text-gray-600">Node.js with Socket.io for real-time features</p>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <h4 class="font-semibold text-gray-700 mb-2">Maps & Location</h4>
+                                    <p class="text-gray-600">Google Maps API with geofencing capabilities</p>
+                                </div>
+                                <div class="bg-gray-50 p-4 rounded-lg">
+                                    <h4 class="font-semibold text-gray-700 mb-2">Payments</h4>
+                                    <p class="text-gray-600">Stripe integration with multi-currency support</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        // Show project details modal
+        function showProjectDetails(projectId) {
+            const modal = document.getElementById('projectModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalContent = document.getElementById('modalContent');
+            
+            const project = projectDetails[projectId];
+            if (project) {
+                modalTitle.textContent = project.title;
+                modalContent.innerHTML = project.content;
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        // Close project details modal
+        function closeProjectModal() {
+            const modal = document.getElementById('projectModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('projectModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeProjectModal();
+            }
+        });
+
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                }
+            });
+        });
+
+        // Contact form handling
+        document.getElementById('contact-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const projectType = document.getElementById('project-type').value;
+            const message = document.getElementById('message').value;
+            
+            // Show loading state
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
+            
+            try {
+                // Send to Formspree
+                const response = await fetch('https://formspree.io/f/mojkpnwk', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name: name,
+                        email: email,
+                        projectType: projectType,
+                        message: message,
+                        _subject: `New Project Request from ${name}: ${projectType}`
+                    })
+                });
+                
+                if (response.ok) {
+                    // Show success message
+                    document.getElementById('success-message').classList.remove('hidden');
+                    
+                    // Reset form
+                    this.reset();
+                    
+                    // Hide success message after 5 seconds
+                    setTimeout(() => {
+                        document.getElementById('success-message').classList.add('hidden');
+                    }, 5000);
+                } else {
+                    throw new Error('Form submission failed');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Sorry, there was an error sending your message. Please try again or email us directly at codenovastecnologies@gmail.com');
+            } finally {
+                // Reset button state
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+
+        // Animate skill bars when they come into view
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const skillBars = entry.target.querySelectorAll('.skill-bar');
+                    skillBars.forEach(bar => {
+                        const width = bar.style.width;
+                        bar.style.width = '0%';
+                        setTimeout(() => {
+                            bar.style.width = width;
+                        }, 100);
+                    });
+                }
+            });
+        }, observerOptions);
+
+        // Observe the skills section
+        const skillsSection = document.querySelector('#skills');
+        if (skillsSection) {
+            observer.observe(skillsSection);
+        }
+
+        // Add scroll effect to navigation
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('shadow-xl');
+            } else {
+                nav.classList.remove('shadow-xl');
+            }
+        });
+    </script>
+</body>
+</html>
